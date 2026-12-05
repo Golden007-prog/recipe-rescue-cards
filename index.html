@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143c57"><title>Recipe Rescue Cards</title>
+<style>
+:root{color-scheme:light;--ink:#143c57;--paper:#fffef4;--blue:#156da5;--yellow:#ffd960;--grid:#d8e5ea;--smoke:#445b63;font-family:"Work Sans","Segoe UI",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background-color:#eaf3f7;background-image:linear-gradient(90deg,#a1c2d324 50%,transparent 50%),linear-gradient(#a1c2d329 50%,transparent 50%);background-size:32px 32px;font-size:16px}
+main,footer{max-width:1060px;margin:auto;padding:0 24px}header{padding:clamp(32px,5vw,66px) 0 25px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Young Serif",Georgia,serif;line-height:1.1}h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:.98;letter-spacing:-.055em}header p{margin-top:14px;font-size:1.1rem;max-width:54ch;line-height:1.5}
+h2{font-size:clamp(1.55rem,3.4vw,2.75rem);letter-spacing:-.035em}h3{font-size:1.27rem;margin:24px 0 12px}
+.layout{display:grid;grid-template-columns:minmax(270px,.86fr) minmax(300px,1.5fr);align-items:start;gap:clamp(18px,3vw,36px)}
+.controls,.card{min-width:0;border:2px solid var(--ink)}.controls{padding:24px;background:#f5fbfc;border-radius:18px}.controls h2{font-size:1.45rem}
+.card{background:var(--paper);box-shadow:5px 5px 0 #143c5740;border-radius:5px 18px 12px 5px;overflow-wrap:anywhere}.card-header{background:var(--yellow);padding:24px 30px;border-bottom:2px solid var(--ink)}
+.card-header p{margin-top:12px}.body{padding:0 30px 27px}
+label{display:grid;gap:5px;margin:13px 0 0;font-weight:650;font-size:.89rem}
+input,select,textarea,button{font:inherit;color:var(--ink)}select,input,textarea{width:100%;padding:9px;border:1px solid #77919b;border-radius:5px;background:white;min-width:0}
+button{background:var(--ink);color:#fff;padding:10px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:650}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #a33e13;outline-offset:3px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.guide,.hint,.note{color:var(--smoke);font-size:.9rem;line-height:1.52}.guide{margin-top:12px}.from{font-size:.9rem;margin:8px 0 15px}.note{margin-top:16px}
+fieldset{border:0;border-top:1px solid #bbcfd4;margin:20px 0 0;padding:12px 0 0}legend{padding:0 8px 0 0;font-weight:700}
+details{margin:20px 0 0}summary{cursor:pointer;font-weight:650}details p{margin:9px 0}.error{color:#8e321c;margin-top:16px;font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:9px 0;border-bottom:1px solid var(--grid)}th{font-size:.82rem;color:var(--smoke)}td:last-child,th:last-child{text-align:right;padding-left:14px;font-variant-numeric:tabular-nums}
+ol{padding-left:1.4em;margin:0}li{line-height:1.5;padding-left:4px;margin-bottom:7px}li::marker{font-weight:700;color:var(--blue)}
+textarea{min-height:66px;resize:vertical}.print-note{white-space:pre-wrap}.printline{display:flex;align-items:center;gap:12px;margin-top:17px}footer{padding-top:25px;padding-bottom:36px}a{color:var(--ink)}.only-print{display:none}
+@media(max-width:730px){.layout{grid-template-columns:1fr}main,footer{padding-left:16px;padding-right:16px}.controls{padding:18px}.card-header,.body{padding-left:20px;padding-right:20px}.card{box-shadow:3px 3px 0 #143c5740}}
+@media print{@page{margin:16mm}body{background:white;color:black;font-size:11pt}main,.body,.card-header{padding:0}.layout{display:block}.controls,header,footer,button,.edit-note,.printline{display:none!important}.card{border:none;box-shadow:none;background:white}.card-header{background:white;padding-bottom:12px;border-bottom:1px solid black}tr,li{break-inside:avoid}h2,h3{break-after:avoid}.only-print{display:block}textarea{display:none}.print-note{border-bottom:1px solid #aaa;padding:8px 0;min-height:36px}}
+</style></head>
+<body><main>
+<header><h1>Recipe Rescue Cards</h1><p>Different tin, same bake. Scale the ingredients for your pan or your guests, then print a kitchen copy.</p></header>
+<div class="layout">
+<section class="controls" aria-labelledby="adjust"><h2 id="adjust">At the mixing bowl</h2>
+<label>Recipe card<select id="recipe"></select></label><p id="from" class="from"></p>
+<label>Scale by<select id="mode"><option value="pans">Pans on hand</option><option value="servings">Number of servings</option></select></label>
+<div id="pan-fields">
+<div class="two"><label>New pan shape<select id="shape"><option value="rectangle">Rectangular</option><option value="round">Round</option></select></label><label>Dimensions in<select id="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label></div>
+<div class="two"><label><span id="first-dim">Length</span><input id="length" type="number" min="0.000001" step="any" inputmode="decimal"></label><label id="width-line">Width<input id="width" type="number" min="0.000001" step="any" inputmode="decimal"></label></div>
+<label>Number of identical pans<input id="count" type="number" min="1" step="1" inputmode="numeric"></label>
+<p class="guide">Measure the inside base. Area scaling assumes straight sides and a similar batter depth.</p></div>
+<div id="serving-fields" hidden><label>Servings to prepare<input id="servings" type="number" min="1" step="1" inputmode="numeric"></label><p class="guide">Choose enough pan space to keep the original batter depth.</p></div>
+<fieldset><legend>Ingredient units</legend><div class="two"><label>Weights<select id="mass"><option value="original">As written</option><option value="g">Grams</option><option value="oz">Ounces (mass)</option></select></label><label>Volumes<select id="volume"><option value="original">As written</option><option value="mL">Milliliters</option><option value="tsp">US teaspoons</option><option value="tbsp">US tablespoons</option><option value="cup">US cups</option></select></label></div></fieldset>
+<details><summary>Use your own recipe</summary><p class="hint"><a id="sample" download="sample-recipe.json">Save a sample card</a>, edit it, then import your recipe from your device.</p><label>Local recipe file<input id="upload" type="file" accept=".json,application/json"></label><p id="file-status" role="status" class="hint"></p></details>
+<p id="error" role="alert" class="error" hidden></p></section>
+<article class="card" aria-labelledby="card-title"><div class="card-header"><h2 id="card-title">Preparation card</h2><p id="summary" aria-live="polite"></p></div>
+<div class="body" id="card-body"><h3>Ingredients</h3><table><thead><tr><th scope="col">Ingredient</th><th scope="col">Scaled amount</th></tr></thead><tbody id="amounts"></tbody></table>
+<h3>At the oven</h3><p id="oven"></p><ol id="steps"></ol>
+<p class="note">Bake time depends on the pan and oven. Check the recipe’s doneness cues and record your actual time.</p>
+<label class="edit-note">My timing and bake notes<textarea id="notes" maxlength="1500" placeholder="Checked at…  Ready at…"></textarea></label>
+<div class="only-print"><h3>My timing and bake notes</h3><p class="print-note" id="printed-notes"></p></div>
+<div class="printline"><button type="button" id="print">Print preparation card</button></div></div>
+</article></div></main>
+<footer><a href="https://github.com/Golden007-prog/recipe-rescue-cards">Recipe Rescue Cards on GitHub</a></footer>
+<script type="application/json" id="catalog">[{"title":"Apricot oat squares","servings":12,"pan":{"shape":"rectangle","length":8,"width":8,"unit":"in","count":1},"oven":"175°C / 350°F","ingredients":[{"amount":130,"unit":"g","name":"Rolled oats"},{"amount":110,"unit":"g","name":"Plain flour"},{"amount":80,"unit":"g","name":"Brown sugar"},{"amount":105,"unit":"g","name":"Melted butter"},{"amount":0.25,"unit":"tsp","name":"Fine salt"},{"amount":200,"unit":"g","name":"Apricot preserves"}],"steps":["Line the pan with parchment, leaving two edges long enough to lift the bake.","Mix the oats, flour, sugar and salt. Stir in the melted butter until crumbs form.","Press two-thirds of the crumbs into the pan. Spread the preserves over them and scatter the remaining crumbs on top.","Bake until the top is golden and the filling bubbles at the edges. Cool in the pan before lifting and slicing."]},{"title":"Cocoa sesame shortbread","servings":10,"pan":{"shape":"round","length":20,"unit":"cm","count":1},"oven":"160°C / 320°F","ingredients":[{"amount":145,"unit":"g","name":"Plain flour"},{"amount":18,"unit":"g","name":"Unsweetened cocoa"},{"amount":55,"unit":"g","name":"Caster sugar"},{"amount":100,"unit":"g","name":"Soft unsalted butter"},{"amount":1,"unit":"tbsp","name":"Toasted sesame seeds"},{"amount":0.25,"unit":"tsp","name":"Fine salt"}],"steps":["Line the pan base with parchment. Stir the flour, cocoa and salt together.","Beat the butter with the sugar. Fold in the dry mixture and press into the pan.","Scatter sesame seeds on top, press them in gently, and prick the dough with a fork.","Bake until the center looks dry and the edges are set. Score the warm shortbread and cool it before separating."]},{"title":"Lemon berry snack cake","servings":8,"pan":{"shape":"rectangle","length":20,"width":20,"unit":"cm","count":1},"oven":"175°C / 350°F","ingredients":[{"amount":165,"unit":"g","name":"Plain flour"},{"amount":100,"unit":"g","name":"Caster sugar"},{"amount":1.5,"unit":"tsp","name":"Baking powder"},{"amount":0.25,"unit":"tsp","name":"Fine salt"},{"amount":100,"unit":"g","name":"Beaten egg, weighed without shell"},{"amount":65,"unit":"mL","name":"Neutral oil"},{"amount":90,"unit":"mL","name":"Milk"},{"amount":1,"unit":"tsp","name":"Finely grated lemon zest"},{"amount":95,"unit":"g","name":"Blueberries"}],"steps":["Grease the pan and line its base. Mix the flour, sugar, baking powder and salt.","Whisk the egg, oil, milk and zest together. Fold the wet mixture into the dry ingredients just until combined.","Spread the batter in the pan and distribute the berries over the surface.","Bake until the center springs back and a skewer inserted away from a berry comes out free of wet batter. Cool before slicing."]}]</script><script type="module">const LENGTH_CM = { cm: 1, in: 2.54 };
+const MASS_G = { g: 1, oz: 28.349523125 };
+const VOLUME_ML = { mL: 1, tsp: 4.92892159375, tbsp: 14.78676478125, cup: 236.5882365 };
+
+function positive(value, label) {
+  if (!Number.isFinite(value) || value <= 0) throw new Error(`Enter a positive number for ${label}.`);
+  return value;
+}
+function whole(value, label) {
+  if (!Number.isSafeInteger(value) || value < 1) throw new Error(`Enter a whole number of ${label}, at least 1.`);
+  return value;
+}
+function unitScale(table, unit) {
+  if (!Object.hasOwn(table, unit)) throw new Error(`Unsupported unit: ${unit}.`);
+  return table[unit];
+}
+function convertLength(value, from, to) {
+  return positive(value, 'pan size') * unitScale(LENGTH_CM, from) / unitScale(LENGTH_CM, to);
+}
+function panArea(pan) {
+  const length = convertLength(pan.length, pan.unit, 'cm');
+  const count = whole(pan.count, 'pans');
+  if (pan.shape === 'round') return positive(Math.PI * (length / 2) ** 2 * count, 'pan area');
+  if (pan.shape === 'rectangle') return positive(length * convertLength(pan.width, pan.unit, 'cm') * count, 'pan area');
+  throw new Error('Choose a round or rectangular pan.');
+}
+function scalingFactor(recipe, target) {
+  if (target.mode === 'pans') return positive(panArea(target.pan) / panArea(recipe.pan), 'pan ratio');
+  if (target.mode === 'servings') return whole(target.servings, 'servings') / whole(recipe.servings, 'original servings');
+  throw new Error('Choose a pan or servings.');
+}
+function convertAmount(value, from, to) {
+  positive(value, 'ingredient amount');
+  if (from === 'each' && to === 'each') return value;
+  const units = [MASS_G, VOLUME_ML].find(table => Object.hasOwn(table, from) && Object.hasOwn(table, to));
+  if (!units) throw new Error('Convert mass to mass or volume to volume.');
+  return positive(value * units[from] / units[to], 'converted amount');
+}
+function scaleIngredient(item, factor, mass = 'original', volume = 'original') {
+  const unit = Object.hasOwn(MASS_G, item.unit) && mass !== 'original' ? mass :
+    Object.hasOwn(VOLUME_ML, item.unit) && volume !== 'original' ? volume : item.unit;
+  return { name: item.name, unit, amount: convertAmount(item.amount * positive(factor, 'scale factor'), item.unit, unit) };
+}
+function formatAmount(value) {
+  positive(value, 'amount');
+  return new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4, useGrouping: false }).format(value);
+}
+function describePan(pan) {
+  panArea(pan);
+  const size = pan.shape === 'round' ? `${formatAmount(pan.length)} ${pan.unit} round` :
+    `${formatAmount(pan.length)} × ${formatAmount(pan.width)} ${pan.unit} rectangular`;
+  return `${pan.count} × ${size} pan${pan.count === 1 ? '' : 's'}`;
+}
+const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+function validateRecipe(recipe) {
+  if (!recipe || !text(recipe.title,100) || !text(recipe.oven,150) || !Array.isArray(recipe.steps) ||
+      !recipe.steps.length || recipe.steps.length > 30 || !recipe.steps.every(s => text(s,600))) {
+    throw new Error('The card needs a title, oven guidance, and preparation steps.');
+  }
+  whole(recipe.servings, 'original servings');
+  if (!recipe.pan) throw new Error('The card needs an original pan.');
+  panArea(recipe.pan);
+  if (!Array.isArray(recipe.ingredients) || !recipe.ingredients.length || recipe.ingredients.length > 100) {
+    throw new Error('Add between 1 and 100 ingredients.');
+  }
+  for (const item of recipe.ingredients) {
+    if (!item || !text(item.name,120)) throw new Error('Give every ingredient a name.');
+    convertAmount(item.amount, item.unit, item.unit);
+  }
+  return recipe;
+}
+
+const get = id => document.getElementById(id);
+const cards = JSON.parse(get('catalog').textContent);
+get('sample').href = URL.createObjectURL(new Blob([JSON.stringify(cards[0],null,2)],{type:'application/json'}));
+const appendOption = (index, title) => get('recipe').add(new Option(title, String(index)));
+cards.forEach((card, index) => appendOption(index, card.title));
+let previousUnit = 'in';
+function resetRecipe() {
+  const recipe = cards[Number(get('recipe').value)];
+  previousUnit = recipe.pan.unit;
+  for (const field of ['shape','unit','length','count']) get(field).value = recipe.pan[field];
+  get('width').value = recipe.pan.width ?? recipe.pan.length;
+  get('servings').value = recipe.servings;
+  get('notes').value = '';
+  get('from').textContent = `Written for ${describePan(recipe.pan)}, ${recipe.servings} servings.`;
+  render();
+}
+function makeText(tag, content) {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  return element;
+}
+function render() {
+  const recipe = cards[Number(get('recipe').value)];
+  const panMode = get('mode').value === 'pans';
+  const round = get('shape').value === 'round';
+  get('pan-fields').hidden = !panMode;
+  get('serving-fields').hidden = panMode;
+  get('width-line').hidden = round;
+  get('first-dim').textContent = round ? 'Diameter' : 'Length';
+  get('card-title').textContent = recipe.title;
+  try {
+    const pan = {shape:get('shape').value, unit:get('unit').value, length:get('length').valueAsNumber,
+      width:get('width').valueAsNumber, count:get('count').valueAsNumber};
+    const servings = get('servings').valueAsNumber;
+    const factor = scalingFactor(recipe, {mode:get('mode').value, pan, servings});
+    const rows = recipe.ingredients.map(item => {
+      const { name, amount, unit } = scaleIngredient(item, factor, get('mass').value, get('volume').value);
+      const row = document.createElement('tr');
+      row.append(makeText('td',name),makeText('td',formatAmount(amount)+' '+unit));
+      return row;
+    });
+    get('amounts').replaceChildren(...rows);
+    get('steps').replaceChildren(...recipe.steps.map(s=>makeText('li',s)));
+    get('oven').textContent = recipe.oven;
+    get('summary').textContent = panMode ? `${describePan(pan)} · ${formatAmount(factor)}× recipe · about ${formatAmount(recipe.servings*factor)} servings` :
+      `${servings} servings · ${formatAmount(factor)}× recipe`;
+    get('error').hidden = true;
+    get('card-body').hidden = false;
+    get('print').disabled = false;
+  } catch (error) {
+    get('summary').textContent = 'Adjust the quantity to finish this card.';
+    get('error').textContent = error.message;
+    get('error').hidden = false;
+    get('card-body').hidden = true;
+    get('print').disabled = true;
+  }
+}
+get('recipe').addEventListener('change',resetRecipe);
+get('unit').addEventListener('change',() => {
+  const nextUnit = get('unit').value;
+  for (const id of ['length','width']) {
+    const n = get(id).valueAsNumber;
+    if (Number.isFinite(n) && n > 0) get(id).value = Number(convertLength(n,previousUnit,nextUnit).toPrecision(12));
+  }
+  previousUnit = nextUnit;
+  render();
+});
+for (const id of ['mode','shape','volume','mass']) get(id).addEventListener('change',render);
+for (const id of ['length','width','count','servings']) get(id).addEventListener('input',render);
+get('notes').addEventListener('input',()=> {get('printed-notes').textContent=get('notes').value;});
+window.addEventListener('beforeprint',()=>{get('printed-notes').textContent=get('notes').value;});
+get('print').addEventListener('click',()=>window.print());
+get('upload').addEventListener('change',async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 100_000) throw new Error('Choose a JSON card under 100 KB.');
+    const card = validateRecipe(JSON.parse(await file.text()));
+    cards.push(card);
+    appendOption(cards.length-1,card.title);
+    get('recipe').value = cards.length-1;
+    resetRecipe();
+    get('file-status').textContent = 'Loaded your recipe for this session.';
+  } catch (error) {
+    get('file-status').textContent = error instanceof SyntaxError ? 'This file could not be read as JSON.' : error.message;
+  }
+  event.target.value = '';
+});
+resetRecipe();
+</script>
+</body></html>

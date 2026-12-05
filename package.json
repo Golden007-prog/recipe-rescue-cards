@@ -1,0 +1,15 @@
+{
+  "name": "recipe-rescue-cards",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline kitchen calculator for adapting baking pans and printing preparation cards.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

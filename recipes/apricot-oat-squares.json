@@ -1,0 +1,50 @@
+{
+  "title": "Apricot oat squares",
+  "servings": 12,
+  "pan": {
+    "shape": "rectangle",
+    "length": 8,
+    "width": 8,
+    "unit": "in",
+    "count": 1
+  },
+  "oven": "175°C / 350°F",
+  "ingredients": [
+    {
+      "amount": 130,
+      "unit": "g",
+      "name": "Rolled oats"
+    },
+    {
+      "amount": 110,
+      "unit": "g",
+      "name": "Plain flour"
+    },
+    {
+      "amount": 80,
+      "unit": "g",
+      "name": "Brown sugar"
+    },
+    {
+      "amount": 105,
+      "unit": "g",
+      "name": "Melted butter"
+    },
+    {
+      "amount": 0.25,
+      "unit": "tsp",
+      "name": "Fine salt"
+    },
+    {
+      "amount": 200,
+      "unit": "g",
+      "name": "Apricot preserves"
+    }
+  ],
+  "steps": [
+    "Line the pan with parchment, leaving two edges long enough to lift the bake.",
+    "Mix the oats, flour, sugar and salt. Stir in the melted butter until crumbs form.",
+    "Press two-thirds of the crumbs into the pan. Spread the preserves over them and scatter the remaining crumbs on top.",
+    "Bake until the top is golden and the filling bubbles at the edges. Cool in the pan before lifting and slicing."
+  ]
+}

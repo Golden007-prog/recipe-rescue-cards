@@ -1,0 +1,49 @@
+{
+  "title": "Cocoa sesame shortbread",
+  "servings": 10,
+  "pan": {
+    "shape": "round",
+    "length": 20,
+    "unit": "cm",
+    "count": 1
+  },
+  "oven": "160°C / 320°F",
+  "ingredients": [
+    {
+      "amount": 145,
+      "unit": "g",
+      "name": "Plain flour"
+    },
+    {
+      "amount": 18,
+      "unit": "g",
+      "name": "Unsweetened cocoa"
+    },
+    {
+      "amount": 55,
+      "unit": "g",
+      "name": "Caster sugar"
+    },
+    {
+      "amount": 100,
+      "unit": "g",
+      "name": "Soft unsalted butter"
+    },
+    {
+      "amount": 1,
+      "unit": "tbsp",
+      "name": "Toasted sesame seeds"
+    },
+    {
+      "amount": 0.25,
+      "unit": "tsp",
+      "name": "Fine salt"
+    }
+  ],
+  "steps": [
+    "Line the pan base with parchment. Stir the flour, cocoa and salt together.",
+    "Beat the butter with the sugar. Fold in the dry mixture and press into the pan.",
+    "Scatter sesame seeds on top, press them in gently, and prick the dough with a fork.",
+    "Bake until the center looks dry and the edges are set. Score the warm shortbread and cool it before separating."
+  ]
+}

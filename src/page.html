@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143c57"><title>Recipe Rescue Cards</title>
+<style>
+:root{color-scheme:light;--ink:#143c57;--paper:#fffef4;--blue:#156da5;--yellow:#ffd960;--grid:#d8e5ea;--smoke:#445b63;font-family:"Work Sans","Segoe UI",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background-color:#eaf3f7;background-image:linear-gradient(90deg,#a1c2d324 50%,transparent 50%),linear-gradient(#a1c2d329 50%,transparent 50%);background-size:32px 32px;font-size:16px}
+main,footer{max-width:1060px;margin:auto;padding:0 24px}header{padding:clamp(32px,5vw,66px) 0 25px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Young Serif",Georgia,serif;line-height:1.1}h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:.98;letter-spacing:-.055em}header p{margin-top:14px;font-size:1.1rem;max-width:54ch;line-height:1.5}
+h2{font-size:clamp(1.55rem,3.4vw,2.75rem);letter-spacing:-.035em}h3{font-size:1.27rem;margin:24px 0 12px}
+.layout{display:grid;grid-template-columns:minmax(270px,.86fr) minmax(300px,1.5fr);align-items:start;gap:clamp(18px,3vw,36px)}
+.controls,.card{min-width:0;border:2px solid var(--ink)}.controls{padding:24px;background:#f5fbfc;border-radius:18px}.controls h2{font-size:1.45rem}
+.card{background:var(--paper);box-shadow:5px 5px 0 #143c5740;border-radius:5px 18px 12px 5px;overflow-wrap:anywhere}.card-header{background:var(--yellow);padding:24px 30px;border-bottom:2px solid var(--ink)}
+.card-header p{margin-top:12px}.body{padding:0 30px 27px}
+label{display:grid;gap:5px;margin:13px 0 0;font-weight:650;font-size:.89rem}
+input,select,textarea,button{font:inherit;color:var(--ink)}select,input,textarea{width:100%;padding:9px;border:1px solid #77919b;border-radius:5px;background:white;min-width:0}
+button{background:var(--ink);color:#fff;padding:10px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:650}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #a33e13;outline-offset:3px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.guide,.hint,.note{color:var(--smoke);font-size:.9rem;line-height:1.52}.guide{margin-top:12px}.from{font-size:.9rem;margin:8px 0 15px}.note{margin-top:16px}
+fieldset{border:0;border-top:1px solid #bbcfd4;margin:20px 0 0;padding:12px 0 0}legend{padding:0 8px 0 0;font-weight:700}
+details{margin:20px 0 0}summary{cursor:pointer;font-weight:650}details p{margin:9px 0}.error{color:#8e321c;margin-top:16px;font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:9px 0;border-bottom:1px solid var(--grid)}th{font-size:.82rem;color:var(--smoke)}td:last-child,th:last-child{text-align:right;padding-left:14px;font-variant-numeric:tabular-nums}
+ol{padding-left:1.4em;margin:0}li{line-height:1.5;padding-left:4px;margin-bottom:7px}li::marker{font-weight:700;color:var(--blue)}
+textarea{min-height:66px;resize:vertical}.print-note{white-space:pre-wrap}.printline{display:flex;align-items:center;gap:12px;margin-top:17px}footer{padding-top:25px;padding-bottom:36px}a{color:var(--ink)}.only-print{display:none}
+@media(max-width:730px){.layout{grid-template-columns:1fr}main,footer{padding-left:16px;padding-right:16px}.controls{padding:18px}.card-header,.body{padding-left:20px;padding-right:20px}.card{box-shadow:3px 3px 0 #143c5740}}
+@media print{@page{margin:16mm}body{background:white;color:black;font-size:11pt}main,.body,.card-header{padding:0}.layout{display:block}.controls,header,footer,button,.edit-note,.printline{display:none!important}.card{border:none;box-shadow:none;background:white}.card-header{background:white;padding-bottom:12px;border-bottom:1px solid black}tr,li{break-inside:avoid}h2,h3{break-after:avoid}.only-print{display:block}textarea{display:none}.print-note{border-bottom:1px solid #aaa;padding:8px 0;min-height:36px}}
+</style></head>
+<body><main>
+<header><h1>Recipe Rescue Cards</h1><p>Different tin, same bake. Scale the ingredients for your pan or your guests, then print a kitchen copy.</p></header>
+<div class="layout">
+<section class="controls" aria-labelledby="adjust"><h2 id="adjust">At the mixing bowl</h2>
+<label>Recipe card<select id="recipe"></select></label><p id="from" class="from"></p>
+<label>Scale by<select id="mode"><option value="pans">Pans on hand</option><option value="servings">Number of servings</option></select></label>
+<div id="pan-fields">
+<div class="two"><label>New pan shape<select id="shape"><option value="rectangle">Rectangular</option><option value="round">Round</option></select></label><label>Dimensions in<select id="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label></div>
+<div class="two"><label><span id="first-dim">Length</span><input id="length" type="number" min="0.000001" step="any" inputmode="decimal"></label><label id="width-line">Width<input id="width" type="number" min="0.000001" step="any" inputmode="decimal"></label></div>
+<label>Number of identical pans<input id="count" type="number" min="1" step="1" inputmode="numeric"></label>
+<p class="guide">Measure the inside base. Area scaling assumes straight sides and a similar batter depth.</p></div>
+<div id="serving-fields" hidden><label>Servings to prepare<input id="servings" type="number" min="1" step="1" inputmode="numeric"></label><p class="guide">Choose enough pan space to keep the original batter depth.</p></div>
+<fieldset><legend>Ingredient units</legend><div class="two"><label>Weights<select id="mass"><option value="original">As written</option><option value="g">Grams</option><option value="oz">Ounces (mass)</option></select></label><label>Volumes<select id="volume"><option value="original">As written</option><option value="mL">Milliliters</option><option value="tsp">US teaspoons</option><option value="tbsp">US tablespoons</option><option value="cup">US cups</option></select></label></div></fieldset>
+<details><summary>Use your own recipe</summary><p class="hint"><a id="sample" download="sample-recipe.json">Save a sample card</a>, edit it, then import your recipe from your device.</p><label>Local recipe file<input id="upload" type="file" accept=".json,application/json"></label><p id="file-status" role="status" class="hint"></p></details>
+<p id="error" role="alert" class="error" hidden></p></section>
+<article class="card" aria-labelledby="card-title"><div class="card-header"><h2 id="card-title">Preparation card</h2><p id="summary" aria-live="polite"></p></div>
+<div class="body" id="card-body"><h3>Ingredients</h3><table><thead><tr><th scope="col">Ingredient</th><th scope="col">Scaled amount</th></tr></thead><tbody id="amounts"></tbody></table>
+<h3>At the oven</h3><p id="oven"></p><ol id="steps"></ol>
+<p class="note">Bake time depends on the pan and oven. Check the recipe’s doneness cues and record your actual time.</p>
+<label class="edit-note">My timing and bake notes<textarea id="notes" maxlength="1500" placeholder="Checked at…  Ready at…"></textarea></label>
+<div class="only-print"><h3>My timing and bake notes</h3><p class="print-note" id="printed-notes"></p></div>
+<div class="printline"><button type="button" id="print">Print preparation card</button></div></div>
+</article></div></main>
+<footer><a href="https://github.com/Golden007-prog/recipe-rescue-cards">Recipe Rescue Cards on GitHub</a></footer>
+<script type="application/json" id="catalog">/*__CARDS__*/</script><script type="module">/*__APP__*/</script>
+</body></html>

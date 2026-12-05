@@ -1,0 +1,65 @@
+{
+  "title": "Lemon berry snack cake",
+  "servings": 8,
+  "pan": {
+    "shape": "rectangle",
+    "length": 20,
+    "width": 20,
+    "unit": "cm",
+    "count": 1
+  },
+  "oven": "175°C / 350°F",
+  "ingredients": [
+    {
+      "amount": 165,
+      "unit": "g",
+      "name": "Plain flour"
+    },
+    {
+      "amount": 100,
+      "unit": "g",
+      "name": "Caster sugar"
+    },
+    {
+      "amount": 1.5,
+      "unit": "tsp",
+      "name": "Baking powder"
+    },
+    {
+      "amount": 0.25,
+      "unit": "tsp",
+      "name": "Fine salt"
+    },
+    {
+      "amount": 100,
+      "unit": "g",
+      "name": "Beaten egg, weighed without shell"
+    },
+    {
+      "amount": 65,
+      "unit": "mL",
+      "name": "Neutral oil"
+    },
+    {
+      "amount": 90,
+      "unit": "mL",
+      "name": "Milk"
+    },
+    {
+      "amount": 1,
+      "unit": "tsp",
+      "name": "Finely grated lemon zest"
+    },
+    {
+      "amount": 95,
+      "unit": "g",
+      "name": "Blueberries"
+    }
+  ],
+  "steps": [
+    "Grease the pan and line its base. Mix the flour, sugar, baking powder and salt.",
+    "Whisk the egg, oil, milk and zest together. Fold the wet mixture into the dry ingredients just until combined.",
+    "Spread the batter in the pan and distribute the berries over the surface.",
+    "Bake until the center springs back and a skewer inserted away from a berry comes out free of wet batter. Cool before slicing."
+  ]
+}
